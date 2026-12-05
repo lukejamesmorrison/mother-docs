@@ -292,6 +292,10 @@ const MotherDevToolsSidebar = {
 // Navbar Links
 const navbarLinks = [
   {
+    text: 'Architecture',
+    link: '/Architecture.md'
+  },
+  {
         text: 'Cheatsheet',
         collapsible: true, // Allows collapsing sections
         link: '/Cheatsheet.md',
@@ -523,6 +527,10 @@ export default defineUserConfig({
     ],
     sidebarDepth: 1,
     sidebar: [
+      {
+        text: 'Architecture',
+        link: '/Architecture.md',
+      },
       // Cheatsheet
       {
         text: 'Cheatsheet',

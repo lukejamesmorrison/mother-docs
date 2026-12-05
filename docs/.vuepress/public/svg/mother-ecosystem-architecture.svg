@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1360" role="img" aria-labelledby="title description">
+  <title id="title">Mother ecosystem architecture</title>
+  <desc id="description">A system map showing Mother Studio managing local dedicated and single-player worlds as well as Magnetar-hosted worlds, the server plugin and world mods, programmable-block scripts powered by Mother Core, and development tools including MDK2.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#C20000"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#f5f2f1"/>
+    </marker>
+    <style>
+      text { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; fill: #f5f2f1; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2.2px; fill: #e11a1a; }
+      .title { font-size: 42px; font-weight: 800; letter-spacing: 0; }
+      .subtitle { font-size: 16px; fill: #b7adab; }
+      .section-no { font-size: 12px; font-weight: 700; fill: #e11a1a; letter-spacing: 1.8px; }
+      .section-title { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+      .section-note { font-size: 12px; fill: #9c9290; }
+      .node-title { font-size: 17px; font-weight: 700; }
+      .node-copy { font-size: 12px; fill: #b7adab; }
+      .node-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; fill: #e11a1a; }
+      .example-card { fill: #1a1514; stroke: #66514e; stroke-width: 1; stroke-dasharray: 4 3; }
+      .example-tag { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; fill: #e11a1a; }
+      .example-title { font-size: 14px; font-weight: 700; }
+      .small-label { font-size: 11px; fill: #b7adab; }
+      .arrow-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; fill: #e0d9d7; }
+      .panel { fill: #15100f; stroke: #463937; stroke-width: 1.2; }
+      .node { fill: #1b1514; stroke: #514441; stroke-width: 1.2; }
+      .node-red { fill: #210c0c; stroke: #C20000; stroke-width: 1.5; }
+      .node-featured { fill: #C20000; stroke: #C20000; stroke-width: 1.5; }
+      .connector { fill: none; stroke: #C20000; stroke-width: 2; marker-end: url(#arrow-red); }
+      .map-link { cursor: pointer; }
+      .map-link:hover rect, .map-link:focus rect { stroke: #e11a1a; stroke-width: 2; }
+      .connector-soft { fill: none; stroke: #c9c1bf; stroke-width: 1.5; marker-end: url(#arrow-white); }
+      .connector-include { fill: none; stroke: #C20000; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-red); }
+      .dashed { stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1360" fill="#0D0706"/>
+  <rect width="1600" height="1360" fill="url(#grid)"/>
+  <path d="M60 198H1540" stroke="#4a1716" stroke-width="1"/>
+  <rect x="60" y="58" width="6" height="112" fill="#C20000"/>
+  <text x="86" y="79" class="eyebrow">MOTHER PROJECT  /  SPACE ENGINEERS</text>
+  <text x="86" y="132" class="title">ECOSYSTEM ARCHITECTURE</text>
+  <text x="88" y="164" class="subtitle">From world administration to programmable-block automation</text>
+  <g transform="translate(1192 73)">
+    <path d="M0 18H22" stroke="#f5f2f1" stroke-width="1.5" marker-end="url(#arrow-white)"/>
+    <text x="32" y="22" class="small-label">Hosts / connects</text>
+  </g>
+
+  <!-- Administration -->
+  <g>
+    <rect x="60" y="220" width="1480" height="160" rx="4" class="panel"/>
+    <rect x="60" y="220" width="5" height="160" fill="#C20000"/>
+    <text x="88" y="254" class="section-no">01 / DESIGN</text>
+    <text x="88" y="281" class="section-title">ADMIN</text>
+    <text x="88" y="306" class="section-note">World and server</text>
+    <text x="88" y="323" class="section-note">administration tools.</text>
+
+    <rect x="330" y="245" width="740" height="102" rx="3" fill="#130e0d" stroke="#6b2522" stroke-width="1.5"/>
+    <text x="354" y="274" class="node-tag">WORLD ADMIN TOOL</text>
+    <text x="354" y="302" class="node-title">Mother Studio</text>
+    <text x="354" y="326" class="node-copy">Coming soon</text>
+    <path d="M578 304H650" class="connector-soft"/>
+    <a class="map-link" href="../MotherStudio/#plugins" target="_blank" rel="noopener noreferrer">
+      <title>Open Mother Studio plugin documentation in a new tab</title>
+      <rect x="670" y="260" width="370" height="72" rx="3" class="node-red"/>
+      <text x="694" y="284" class="node-tag">EXTENSION POINT</text>
+      <text x="694" y="308" class="node-title" style="font-size:15px">Studio Plugin</text>
+      <text x="694" y="325" class="node-copy">Adds data loaders, views and workflows</text>
+    </a>
+
+    <rect x="1110" y="245" width="366" height="102" rx="3" class="node"/>
+    <text x="1134" y="274" class="node-tag">SERVER ADMIN FRONTEND</text>
+    <text x="1134" y="302" class="node-title">Quasar</text>
+    <text x="1134" y="326" class="node-copy">Manage Magnetar server instances</text>
+  </g>
+
+  <!-- Server -->
+  <g>
+    <rect x="60" y="397" width="1480" height="196" rx="4" class="panel"/>
+    <rect x="60" y="397" width="5" height="196" fill="#C20000"/>
+    <text x="88" y="431" class="section-no">02 / HOST</text>
+    <text x="88" y="458" class="section-title">SERVER</text>
+    <text x="88" y="483" class="section-note">Dedicated server process</text>
+    <text x="88" y="500" class="section-note">and server-side extensions.</text>
+    <rect x="88" y="516" width="220" height="54" rx="3" class="example-card"/>
+    <text x="100" y="537" class="example-tag">EXAMPLE / PLACEHOLDER</text>
+    <text x="100" y="558" class="example-title">Mothership</text>
+
+    <g transform="translate(0 18)">
+    <rect x="330" y="421" width="330" height="112" rx="3" fill="#130e0d" stroke="#514441" stroke-width="1.2"/>
+    <text x="354" y="447" class="node-tag">LOCAL WORLDS</text>
+    <a class="map-link" href="https://spaceengineers.wiki.gg/wiki/Setting_up_a_Space_Engineers_Dedicated_Server" target="_blank" rel="noopener noreferrer">
+      <title>Open Space Engineers dedicated server setup in a new tab</title>
+      <rect x="350" y="463" width="138" height="50" rx="3" class="node"/>
+      <text x="419" y="493" class="node-title" text-anchor="middle" style="font-size:12px">Dedicated server</text>
+    </a>
+    <a class="map-link" href="https://spaceengineers.wiki.gg/" target="_blank" rel="noopener noreferrer">
+      <title>Open Space Engineers in a new tab</title>
+      <rect x="502" y="463" width="140" height="50" rx="3" class="node"/>
+      <text x="572" y="493" class="node-title" text-anchor="middle" style="font-size:12px">Single-player game</text>
+    </a>
+
+    <rect x="680" y="421" width="796" height="112" rx="3" fill="#130e0d" stroke="#6b2522" stroke-width="1.5"/>
+    <text x="704" y="447" class="node-tag">DEDICATED SERVER</text>
+    <text x="704" y="482" class="node-title">Magnetar</text>
+    <text x="704" y="506" class="node-copy">Dedicated Space Engineers server runtime</text>
+
+    <path d="M950 477H1060" class="connector-soft"/>
+    <rect x="1080" y="443" width="358" height="67" rx="3" class="node"/>
+    <text x="1104" y="469" class="node-tag">SERVER EXTENSION</text>
+    <text x="1104" y="493" class="node-title" style="font-size:15px">Magnetar Plugin</text>
+
+    <path d="M500 347V419" class="connector"/>
+    <text x="514" y="382" class="arrow-label">MANAGES LOCAL WORLDS</text>
+    <path d="M620 347V365Q620 373 628 373H880V419" class="connector"/>
+    <text x="894" y="382" class="arrow-label">WORLD + /STORAGE ACCESS</text>
+    <path d="M1293 347V419" class="connector"/>
+    <text x="1307" y="382" class="arrow-label">MANAGES MAGNETAR</text>
+    </g>
+  </g>
+
+  <!-- World -->
+  <g transform="translate(0 36)">
+    <rect x="60" y="574" width="1480" height="232" rx="4" class="panel"/>
+    <path d="M1070 515V580" class="connector"/>
+    <text x="1085" y="565" class="arrow-label">HOSTS</text>
+    <rect x="60" y="574" width="5" height="232" fill="#C20000"/>
+    <text x="88" y="608" class="section-no">03 / SIMULATION</text>
+    <text x="88" y="635" class="section-title">WORLD</text>
+    <text x="88" y="660" class="section-note">World content and</text>
+    <text x="88" y="677" class="section-note">server-side systems.</text>
+    <a class="map-link" href="../Motherland/Motherland.html" target="_blank" rel="noopener noreferrer">
+      <title>Open the Motherland example documentation in a new tab</title>
+    <rect x="88" y="710" width="220" height="54" rx="3" class="example-card"/>
+    <text x="100" y="731" class="example-tag">EXAMPLE</text>
+    <text x="100" y="752" class="example-title">Motherland</text>
+    </a>
+
+    <rect x="330" y="598" width="1146" height="198" rx="3" fill="#130e0d" stroke="#514441" stroke-width="1.2"/>
+    <text x="354" y="625" class="node-tag">SPACE ENGINEERS WORLD</text>
+    <text x="354" y="649" class="node-copy">World files, grids, mods and localized mod config in /Storage.</text>
+
+    <rect x="354" y="698" width="320" height="48" rx="3" class="node"/>
+    <text x="374" y="722" class="node-title" style="font-size:15px">Empire</text>
+    <text x="374" y="739" class="node-copy">In development</text>
+    <path d="M514 746V756" stroke="#C20000" stroke-width="1.5"/>
+    <rect x="354" y="756" width="320" height="26" rx="2" fill="#C20000"/>
+    <text x="370" y="774" class="node-title" style="font-size:12px">EMPIRE CORE</text>
+    <text x="658" y="774" class="small-label" text-anchor="end" style="fill:#fff">Mod development framework</text>
+
+    <a class="map-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3608371783" target="_blank" rel="noopener noreferrer">
+      <title>Open Motherland Spawn Handler on Steam in a new tab</title>
+    <rect x="693" y="698" width="354" height="64" rx="3" class="node"/>
+    <text x="713" y="723" class="node-title" style="font-size:15px">Motherland Spawn Handler</text>
+    <text x="713" y="745" class="node-copy">Mod for MES world spawn handling</text>
+    </a>
+
+    <a class="map-link" href="https://steamcommunity.com/sharedfiles/filedetails/?id=1521905890#modular-encounters-systems" target="_blank" rel="noopener noreferrer">
+      <title>Open Modular Encounters Systems on Steam in a new tab</title>
+    <rect x="1066" y="698" width="386" height="64" rx="3" class="node"/>
+    <text x="1086" y="723" class="node-title" style="font-size:15px">Modular Encounters Systems (MES)</text>
+    <text x="1086" y="745" class="node-copy">Framework for NPC encounters</text>
+    </a>
+
+  </g>
+
+  <!-- Grid and scripts -->
+  <g transform="translate(0 36)">
+    <rect x="60" y="824" width="1480" height="280" rx="4" class="panel"/>
+    <path d="M904 792V830" class="connector"/>
+    <text x="919" y="816" class="arrow-label">CONTAINS PLAYER GRIDS</text>
+    <rect x="60" y="824" width="5" height="280" fill="#C20000"/>
+    <text x="88" y="858" class="section-no">04 / CONSTRUCT</text>
+    <text x="88" y="885" class="section-title">GRID</text>
+    <text x="88" y="910" class="section-note">Scripts run on in-game</text>
+    <text x="88" y="927" class="section-note">programmable blocks.</text>
+    <rect x="88" y="960" width="220" height="54" rx="3" class="example-card"/>
+    <text x="100" y="981" class="example-tag">EXAMPLE</text>
+    <text x="100" y="1002" class="example-title">Nova Blade</text>
+
+    <rect x="330" y="847" width="1146" height="238" rx="3" fill="#130e0d" stroke="#514441" stroke-width="1.2"/>
+    <path d="M354 722H318Q300 722 300 740V896Q300 914 318 914H439V925" class="connector-include"/>
+    <path d="M439 914H606Q624 914 624 925" class="connector-include"/>
+    <text x="354" y="874" class="node-tag">PROGRAMMABLE BLOCK SCRIPTS</text>
+    <text x="354" y="896" class="node-copy">Independent tools cooperate across a construct through Mother Core.</text>
+
+    <a class="map-link" href="../IngameScript/IngameScript.html" target="_blank" rel="noopener noreferrer">
+      <title>Open Mother OS documentation in a new tab</title>
+    <rect x="354" y="925" width="170" height="55" rx="3" class="node-featured"/>
+    <text x="439" y="949" class="node-title" text-anchor="middle" style="font-size:15px">Mother OS</text>
+    <text x="439" y="968" class="node-copy" text-anchor="middle">Start here: automation</text>
+    </a>
+
+    <a class="map-link" href="../MotherGUI/" target="_blank" rel="noopener noreferrer">
+      <title>Open Mother GUI documentation in a new tab</title>
+    <rect x="539" y="925" width="170" height="55" rx="3" class="node"/>
+    <text x="624" y="949" class="node-title" text-anchor="middle" style="font-size:15px">Mother GUI</text>
+    <text x="624" y="968" class="node-copy" text-anchor="middle">Menus and live views</text>
+    </a>
+
+    <a class="map-link" href="../MotherAutopilotSystem/" target="_blank" rel="noopener noreferrer">
+      <title>Open MAPS documentation in a new tab</title>
+    <rect x="724" y="925" width="170" height="55" rx="3" class="node"/>
+    <text x="809" y="949" class="node-title" text-anchor="middle" style="font-size:15px">MAPS</text>
+    <text x="809" y="968" class="node-copy" text-anchor="middle">Flight planning</text>
+    </a>
+
+    <rect x="909" y="925" width="170" height="55" rx="3" class="node"/>
+    <text x="994" y="949" class="node-title" text-anchor="middle" style="font-size:15px">Mother HMI</text>
+    <text x="994" y="968" class="node-copy" text-anchor="middle">In-game interface</text>
+
+    <rect x="1094" y="925" width="170" height="55" rx="3" class="node"/>
+    <text x="1179" y="949" class="node-title" text-anchor="middle" style="font-size:15px">Printed by Mother</text>
+    <text x="1179" y="968" class="node-copy" text-anchor="middle">Text-surface output</text>
+
+    <a class="map-link" href="../Framework/Developer/GettingStarted/Installation.html" target="_blank" rel="noopener noreferrer">
+      <title>Get started building your own script in a new tab</title>
+    <rect x="1279" y="925" width="170" height="55" rx="3" class="node-red"/>
+    <text x="1364" y="957" class="node-title" text-anchor="middle" style="font-size:15px">Your Script</text>
+    </a>
+
+    <a class="map-link" href="../Framework/" target="_blank" rel="noopener noreferrer">
+      <title>Open Mother Core documentation in a new tab</title>
+    <rect x="354" y="997" width="1098" height="42" rx="2" fill="#C20000"/>
+    <text x="378" y="1024" class="node-title" style="font-size:15px">MOTHER CORE</text>
+    <text x="1427" y="1023" class="small-label" text-anchor="end" style="fill:#fff">Shared modules  /  commands  /  conditions  /  inter-grid communication</text>
+    </a>
+    <path d="M439 997V981M624 997V981M809 997V981M994 997V981M1179 997V981M1364 997V981" stroke="#C20000" stroke-width="1.4"/>
+
+  </g>
+
+  <!-- Development -->
+  <g transform="translate(0 36)">
+    <rect x="60" y="1130" width="1480" height="132" rx="4" class="panel"/>
+    <path d="M500 1104V1133" class="connector dashed"/>
+    <text x="516" y="1125" class="arrow-label">DEVELOPMENT TOOLCHAIN</text>
+    <rect x="60" y="1130" width="5" height="132" fill="#C20000"/>
+    <text x="88" y="1164" class="section-no">05 / CREATE</text>
+    <text x="88" y="1191" class="section-title">DEVELOPMENT</text>
+    <text x="88" y="1216" class="section-note">Build and extend scripts</text>
+    <text x="88" y="1233" class="section-note">for programmable blocks.</text>
+
+    <a class="map-link" href="../Framework/Developer/Console.html" target="_blank" rel="noopener noreferrer">
+      <title>Open Mother CLI documentation in a new tab</title>
+    <rect x="430" y="1152" width="300" height="82" rx="3" class="node"/>
+    <text x="454" y="1182" class="node-tag">CONSOLE</text>
+    <text x="454" y="1208" class="node-title" style="font-size:16px">Mother CLI</text>
+    </a>
+
+    <rect x="752" y="1152" width="300" height="82" rx="3" class="node"/>
+    <text x="776" y="1182" class="node-tag">DEVELOPER UTILITIES</text>
+    <text x="776" y="1208" class="node-title" style="font-size:16px">Mother Dev Tools</text>
+
+    <a class="map-link" href="https://malforge.github.io/spaceengineers/mdk2/" target="_blank" rel="noopener noreferrer">
+      <title>Open MDK2 documentation in a new tab</title>
+    <rect x="1074" y="1152" width="378" height="82" rx="3" class="node"/>
+    <text x="1098" y="1182" class="node-tag">MOTHER CORE BUILD DEPENDENCY</text>
+    <text x="1098" y="1208" class="node-title" style="font-size:16px">MDK2</text>
+    <text x="1162" y="1208" class="node-copy">Packages scripts for Space Engineers</text>
+    </a>
+    <path d="M1400 1039V1110H1325V1147" class="connector-soft dashed"/>
+    <text x="1340" y="1144" class="arrow-label">REQUIRES MDK2</text>
+  </g>
+
+  <path d="M60 1316H1540" stroke="#C20000" stroke-width="4"/>
+  <text x="60" y="1336" class="small-label">MOTHER PROJECT  /  SYSTEM MAP</text>
+  <text x="1540" y="1336" class="small-label" text-anchor="end">MOTHER CORE POWERS SCRIPTS  /  EMPIRE CORE FRAMEWORKS MODS</text>
+</svg>
