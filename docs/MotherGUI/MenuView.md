@@ -116,8 +116,8 @@ We use the `view/go`command to navigate between menus:
 
 ```ms title="Cross-Menu Navigation"
 [menu:MainMenu]
-Lighting=menu/go self LightMenu
-Power=menu/go self PowerMenu
+Lighting=view/go self LightMenu
+Power=view/go self PowerMenu
 
 [menu:LightMenu]
 All On=block/on Lights

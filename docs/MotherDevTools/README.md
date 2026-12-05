@@ -51,11 +51,19 @@ MotherScript mode also enables the IntelliSense, formatting, and diagnostics des
 
 The extension can provide:
 
+- Commands from Mother Core, Mother OS, Mother Autopilot System (MAPS), and Mother GUI, plus conditional keywords (`if`, `elseif`, `else`, `end`, and `when`).
 - Command completions. Accepting a command inserts a trailing semicolon and opens a snippet session for stepping through arguments with **Tab**.
 - Option completions for a command's options.
+- Variable completions: typing `$` lists `[variables]` declarations in the current file. Typing a prefix narrows the list; accepting inserts `$NAME` with its declared case, not its value.
 - First-argument completions for block names and block groups loaded from a blueprint.
 
 Block suggestions are filtered according to the command's target types. The extension supports a `["*"]` target in `commands.jsonc` for commands that target any block.
+
+Use `fp/set` for flight plans and `screen/app` to select a display script. The old
+`nav/set-flight-plan` and `screen/script` names are not registered by the current
+scripts. Diagnostic-only `fcs/diag` is not part of the normal player catalog.
+
+Variable declarations and references are highlighted, including references inside quoted strings and option values. See [Variables](../IngameScript/CommandLineInterface.md#variables) for the language rules.
 
 ## Opening a Blueprint
 

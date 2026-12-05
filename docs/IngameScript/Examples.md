@@ -134,15 +134,15 @@ Let's create a routine to fly to each waypoints In the progammable block's **Cus
 ```ms title="Mother > Custom Data"
 [commands]
 fe1=
-| nav/set-flight-plan "GPS:Iron#1:1023697:182968.67:1599556.3:#FF75C9F1:";
+| fp/set "GPS:Iron#1:1023697:182968.67:1599556.3:#FF75C9F1:";
 | fcs/start --speed=100;
 
 ice1=
-| nav/set-flight-plan "GPS:Ice#1:1023697:182968.67:1599556.3:#FF75C9F1:";
+| fp/set "GPS:Ice#1:1023697:182968.67:1599556.3:#FF75C9F1:";
 | fcs/start --speed=100;
 
 si1=
-| nav/set-flight-plan "GPS:Silicon1:1023763.18:183342.72:1600143.03:#FF75C9F1:";
+| fp/set "GPS:Silicon1:1023763.18:183342.72:1600143.03:#FF75C9F1:";
 | fcs/start --speed=100;
 ```
 
@@ -155,7 +155,7 @@ Mother allows players to queue commands for execution from within the flight pla
 Our routine:
 ```ms title="Mother > Custom Data"
 FlyToLandingSite=
-| nav/set-flight-plan
+| fp/set
 | "
 |     { door/close MainDoor; light/blink SignalLights med; }
 |
@@ -190,7 +190,7 @@ GPS:LandingSite:227081.47:226948.41:227068.73:#FF75C9F1:
 
 ### Preflight
 
-The preflight is run as soon as the `nav/set-flight-plan` command is executed. We can see that we are closing our `MainDoor` door block, and blinking our `SignalLights` - safety first.
+The preflight is run as soon as the `fp/set` command is executed. We can see that we are closing our `MainDoor` door block, and blinking our `SignalLights` - safety first.
 
 ```ms title="Mother > Custom Data"
 { door/close MainDoor; light/blink SignalLights med; }

@@ -112,7 +112,6 @@ Hangar=
 
 Since commands are shared across the construct, scripts like Mother OS can also call `view/notify`.
 
-The `menu/up`, `menu/down`, `menu/select`, `menu/back` and `menu/go` commands are aliases of their `view/*` equivalents.
 
 ## Screen Commands
 

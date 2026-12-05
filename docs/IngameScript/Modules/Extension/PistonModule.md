@@ -21,6 +21,7 @@ Options
 | ------- | ---------- | ---- | ------------------------------------------------------------------- |
 | `add` | `true`, `false` | `bool`  | Indicates that the distance should be *added* to the current distance. Allows incremental changes to distance. |
 | `sub` | `true`, `false` | `bool`  | Indicates that the distance should be *subtracted* from the current distance. Allows decremental changes to distance. |
+| `speed` | number | m/s | Movement speed for the requested distance. |
 | `share` |  |  | Indicates that the distance should be shared across all pistons in the group. This means that if you have 4 pistons in a group and set a distance of 2 meters with sharing enabled, each piston will extend to 0.5 meters. If sharing is disabled, each piston will extend to the full 2 meters. |
 
 **Example**
@@ -117,6 +118,7 @@ Options
 | ------- | ---------- | ---- | ------------------------------------------------------------------- |
 | `add` | `true`, `false` | `bool`  | Indicates that the provided speed should be *added* to the current speed. Allows incremental changes to speed. |
 | `sub` | `true`, `false` | `bool`  | Indicates that the provided speed should be *subtracted* from the current speed. Allows decremental changes to speed. |
+| `share` | flag | | Divide the requested speed evenly across matching pistons. |
 
 #### Examples
 Set speed to 0.5 m/s:

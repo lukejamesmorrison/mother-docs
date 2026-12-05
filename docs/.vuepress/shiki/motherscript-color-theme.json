@@ -9,6 +9,13 @@
     },
     "tokenColors": [
         {
+            "scope": "variable.other.config.motherscript",
+            "settings": {
+                "foreground": "#88C0D0",
+                "fontStyle": "bold"
+            }
+        },
+        {
             "scope": "comment.line.semicolon.motherscript, comment.line.number-sign.motherscript",
             "settings": {
                 "foreground": "#6A9955",

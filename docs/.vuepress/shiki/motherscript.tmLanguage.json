@@ -7,6 +7,9 @@
       "include": "#comments"
     },
     {
+      "include": "#variableSection"
+    },
+    {
       "include": "#sectionHeader"
     },
     {
@@ -23,6 +26,9 @@
     },
     {
       "include": "#commandLine"
+    },
+    {
+      "include": "#variables"
     }
   ],
   "repository": {
@@ -101,6 +107,9 @@
           "name": "meta.pipeline.motherscript",
           "patterns": [
             {
+              "include": "#variables"
+            },
+            {
               "include": "#chainedCommand"
             },
             {
@@ -159,6 +168,9 @@
           "name": "meta.singleline.motherscript",
           "patterns": [
             {
+              "include": "#variables"
+            },
+            {
               "include": "#chainedCommand"
             },
             {
@@ -204,6 +216,9 @@
           "end": "$",
           "name": "meta.setting.motherscript",
           "patterns": [
+            {
+              "include": "#variables"
+            },
             {
               "include": "#strings"
             },
@@ -251,6 +266,9 @@
           "name": "meta.commandline.motherscript",
           "patterns": [
             {
+              "include": "#variables"
+            },
+            {
               "include": "#chainedCommand"
             },
             {
@@ -283,8 +301,7 @@
           "include": "#semicolon"
         }
       ]
-    }
-    ,
+    },
     "chainedCommand": {
       "patterns": [
         {
@@ -335,7 +352,16 @@
       "patterns": [
         {
           "name": "keyword.other.flag.motherscript",
-          "match": "--[A-Za-z0-9_-]+(?:=(?:[^\\s\"';]+|\"[^\"]*\"|'[^']*'))?"
+          "begin": "--[A-Za-z0-9_-]+",
+          "end": "(?=\\s|;|$)",
+          "patterns": [
+            {
+              "include": "#variables"
+            },
+            {
+              "include": "#strings"
+            }
+          ]
         }
       ]
     },
@@ -363,7 +389,31 @@
       "patterns": [
         {
           "name": "string.quoted.double.motherscript",
-          "match": "\"[^\"]*\""
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "include": "#variables"
+            },
+            {
+              "match": "\\\\[\\\\\"\\']",
+              "name": "constant.character.escape.motherscript"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.motherscript",
+          "begin": "'",
+          "end": "'|$",
+          "patterns": [
+            {
+              "include": "#variables"
+            },
+            {
+              "match": "\\\\[\\\\\"\\']",
+              "name": "constant.character.escape.motherscript"
+            }
+          ]
         }
       ]
     },
@@ -396,6 +446,58 @@
         {
           "name": "punctuation.terminator.semicolon.motherscript",
           "match": ";"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.config.motherscript",
+          "match": "\\$[A-Za-z0-9_][A-Za-z0-9_.-]*"
+        }
+      ]
+    },
+    "variableSection": {
+      "name": "meta.variables.motherscript",
+      "begin": "^\\s*(\\[)(?i:variables)(\\])\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.section.motherscript"
+        },
+        "1": {
+          "name": "punctuation.definition.section.begin.motherscript"
+        },
+        "2": {
+          "name": "punctuation.definition.section.end.motherscript"
+        }
+      },
+      "end": "(?=^\\s*\\[|^---\\s*$)",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "match": "^\\s*(\\$?[^=|;#\\r\\n]+?)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "variable.other.config.motherscript"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.motherscript"
+            }
+          }
+        },
+        {
+          "include": "#variables"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#bareString"
         }
       ]
     }

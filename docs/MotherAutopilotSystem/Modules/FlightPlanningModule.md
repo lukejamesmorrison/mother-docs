@@ -28,7 +28,7 @@ We use this format since at any time, a player may copy a GPS waypoint to their 
 
 ## The Flight Plan
 
-A flight plan is broken into terms, separated by a space ` `. Each term is a **GPS waypoint**, a **routine**, or a **modifier**.  The flight plan can be passed as a single string to the [`fp/set`](#set-flight-plan) command.
+A flight plan is broken into terms, separated by a space ` `. Each term is a **GPS waypoint**, a **routine**, or a **modifier**.  The flight plan can be passed as a single string to the [`fp/set`](#fp-set) command.
 
 ```ms title="Terminal"
 fp/set "GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1: { DoSomethingSecret; light/blink SignalLights med; }";
@@ -102,10 +102,10 @@ Under the hood, Mother will monitoring and update progress towards each waypoint
 Next time we want to run the flight plan we can shorten it:
 
 ```ms title="Terminal"
-nav/set-flight-plan "Midpoint TopSecretBase";
+fp/set "Midpoint TopSecretBase";
 ```
 ::: tip
-Use the `nav/set-flight-plan` and `fcs/start` commands together to set the flight plan and begin autopilot immediately.
+Use the `fp/set` and `fcs/start` commands together to set the flight plan and begin autopilot immediately.
 :::
 
 #### Loading a Flight Plan
@@ -126,7 +126,7 @@ Players can view the flight plan on a Map display using the `MMAP` tag in the LC
 Mother supports running routines when your grid reaches a specific waypoint.  This is done by adding a routine to the flight plan string.
 
 ```ms title="Terminal"
-nav/set-flight-plan "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: { ExtendWings; light/blink SignalLights off; block/off BoosterThrusters; }"; 
+fp/set "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: { ExtendWings; light/blink SignalLights off; block/off BoosterThrusters; }";
 ```
 
 ### Modifiers
@@ -143,7 +143,7 @@ An example of a roundtrip flight plan:
 
 ```ms title="Terminal"
 ; Fly to Midpoint, then TopSecretBase, then return to Midpoint
-nav/set-flight-plan "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1: R";
+fp/set "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1: R";
 ```
 
 
@@ -154,26 +154,23 @@ nav/set-flight-plan "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: GPS:TopSecretBa
 
 ## Commands
 
-### nav/set-flight-plan
-Set the active flight plan in the navigation system. Combine with [`fcs/start`](#flight-control-system) to initiate autopilot.
+### fp/set
+Set the active flight plan in the navigation system. Combine with [`fcs/start`](FlightControlModule.md#start) to initiate autopilot.
 
 ```
-nav/set-flight-plan <FlightPlanString> [--options]
+fp/set <FlightPlanString>
 ```
 
 **Example:**
 
 ```ms title="Terminal"
-nav/set-flight-plan "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1:";
+fp/set "GPS:Midpoint:190.12:-54.45:45.89:#FF75C9F1: GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1:";
 ```
 
-### fp/clear
-
-Clear the current flight plan from the navigation system.
-
-```
-fp/clear;
-```
+`fp/set` takes the flight plan as one quoted argument and has no command-specific
+options. The old `nav/set-flight-plan` name and `fp/clear` are not registered by
+the current MAPS script. Use `fcs/stop` to disengage flight control; it is not a
+command for clearing the plan.
 
 <!-- ## Actions
 
@@ -181,7 +178,7 @@ Let's go further. Flying a route isn't always enough. Sometimes we need to perfo
 
 ```ms
 ; Fly to TargetPosition and deploy solar panels
-nav/set-flight-plan "GPS:TargetPosition:190.12:-54.45:45.89:#FF75C9F1:?command=DeploySolarPanels";
+fp/set "GPS:TargetPosition:190.12:-54.45:45.89:#FF75C9F1:?command=DeploySolarPanels";
 ```
 
 Where the `DeploySolarPanels` command is a custom routine that actuates rotors and hinges.

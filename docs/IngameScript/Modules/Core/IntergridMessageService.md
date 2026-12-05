@@ -39,7 +39,7 @@ Or send it a flight plan command and start autopilot to your current position:
 
 ```ms title="Terminal"
 ; remotely set a flight plan, and start autopilot on SurveyDrone grid
-@SurveyDrone nav/set-flight-plan "GPS:CurrentPosition#1:211.78:-52.93:59.19:#FF75C9F1:"; fcs/start;
+@SurveyDrone fp/set "GPS:CurrentPosition#1:211.78:-52.93:59.19:#FF75C9F1:"; fcs/start;
 ```
 See the [Flight Planning Module](../../../MotherAutopilotSystem/Modules/FlightPlanningModule.md) for more information on flight planning.
 

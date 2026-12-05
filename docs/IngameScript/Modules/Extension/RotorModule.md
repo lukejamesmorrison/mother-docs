@@ -68,6 +68,9 @@ rotor/lock <Rotor|Group>
 rotor/lock AntennaRotor;
 ```
 
+The current command sets rotor velocity to zero when locking by default. Use `--stop=false`
+to retain its velocity setting.
+
 ### unlock
 Unlock a rotor or group of rotors.
 ```
@@ -124,6 +127,7 @@ Options
 | `free`  | `true`, `false` | `bool `    | Indicates whether the rotor should be free to rotate or not. Default is `false`. |
 | `add` | `true`, `false` | `bool`  | Indicates that the provided speed should be *added* to the current speed. Allows incremental changes to speed. |
 | `sub` | `true`, `false` | `bool`  | Indicates that the provided speed should be *subtracted* from the current speed. Allows decremental changes to speed. |
+| `share` | flag | | Divide the requested speed evenly across matching rotors. |
 
 **Example**
 

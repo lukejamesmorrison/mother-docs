@@ -561,6 +561,24 @@ Clear the Programmable Block terminal window.
 clear
 ```
 
+### print
+
+Print a text argument to the programmable block terminal.
+
+```ms title="Terminal"
+print "Systems ready";
+```
+
+### var/set
+
+Set a runtime variable for subsequent steps. Add `--save` to persist its value to
+the programmable block's `[variables]` section.
+
+```ms title="Terminal"
+var/set MODE parked;
+var/set CRUISE_SPEED 85 --save;
+```
+
 ### ping
 [![Static Badge](https://img.shields.io/badge/Almanac-Mother_Core-red?color=red)](IngameScript/Modules/Core/Almanac.md)
 
@@ -1109,7 +1127,7 @@ screen/scripts "Bridge LCD";
 
 [![Static Badge](https://img.shields.io/badge/View_Module-Mother_GUI-red?color=red)](MotherGUI/Commands.md#view-back)
 
-Go back one step in the navigation history, including back from a view owned by another script such as `MapView`. Alias: `menu/back`.
+Go back one step in the navigation history, including back from a view owned by another script such as `MapView`.
 
 ```
 view/back <Display>
@@ -1123,7 +1141,7 @@ view/back "Bridge LCD";
 
 [![Static Badge](https://img.shields.io/badge/View_Module-Mother_GUI-red?color=red)](MotherGUI/Commands.md#view-down)
 
-Move the cursor down on a display. Alias: `menu/down`.
+Move the cursor down on a display.
 
 ```
 view/down <Display>
@@ -1137,7 +1155,7 @@ view/down "Bridge LCD";
 
 [![Static Badge](https://img.shields.io/badge/View_Module-Mother_GUI-red?color=red)](MotherGUI/Commands.md#view-go)
 
-Open a named view, switch to a named menu, jump to a menu path, or open a view owned by another script on the construct. Alias: `menu/go`.
+Open a named view, switch to a named menu, jump to a menu path, or open a view owned by another script on the construct.
 
 ```
 view/go <Display> <View|Menu|MenuPath> [Block] [--title=<Title>]
@@ -1197,7 +1215,7 @@ Hangar=
 
 [![Static Badge](https://img.shields.io/badge/View_Module-Mother_GUI-red?color=red)](MotherGUI/Commands.md#view-select)
 
-Run the selected menu item or enter the selected menu group. Alias: `menu/select`.
+Run the selected menu item or enter the selected menu group.
 
 ```
 view/select <Display>
@@ -1211,7 +1229,7 @@ view/select "Bridge LCD";
 
 [![Static Badge](https://img.shields.io/badge/View_Module-Mother_GUI-red?color=red)](MotherGUI/Commands.md#view-up)
 
-Move the cursor up on a display. Alias: `menu/up`.
+Move the cursor up on a display.
 
 ```
 view/up <Display>
@@ -1374,8 +1392,13 @@ Options
 | ------- | ------- | ---- | ---------------------------------- |
 | `speed` | 0 - max | m/s  | Set the maximum speed of the grid. |
 
+```ms title="Terminal"
+fcs/start --speed=5;
+```
+
 ### fcs/stop
-Disengage the autopilot system, halting the grid.
+Disengage remote or direct autopilot and release flight controls. This does not
+guarantee an immediate halt.
 
 ```ms title="Terminal"
 fcs/stop
@@ -1436,7 +1459,7 @@ Atmosphere=
 Set the active flight plan in the navigation system. Combine with [`fcs/start`](#flight-control-system) to begin flying.
 
 ```
-fp/set <FlightPlanString> [--options]
+fp/set <FlightPlanString>
 ```
 
 
@@ -1516,6 +1539,30 @@ FuelLow=
 
 @tab Commands
 
+### yaw
+
+Rotate the grid by a relative yaw angle in degrees.
+
+```ms title="Terminal"
+yaw 45;
+```
+
+### pitch
+
+Rotate the grid by a relative pitch angle in degrees.
+
+```ms title="Terminal"
+pitch -15;
+```
+
+### roll
+
+Rotate the grid by a relative roll angle in degrees.
+
+```ms title="Terminal"
+roll 90;
+```
+
 ### gyro/face
 Face the grid towards a **GPS Waypoint**.
 ```
@@ -1530,6 +1577,22 @@ gyro/face GPS:TopSecretBase:211.78:-52.93:59.19:#FF75C9F1:
 
 
 :::
+
+## MAPS Propulsion
+
+[Propulsion Module](MotherAutopilotSystem/Modules/PropulsionModule.md)
+
+### propulsion/thrust
+
+Set thrust override on matching thrusters. The amount is a percentage (`50` or
+`50%`) or a force ending with uppercase `N` (`1000N`). There are no command-specific options.
+
+```ms title="Terminal"
+propulsion/thrust "Forward Thrusters" 25%;
+propulsion/thrust "Forward Thrusters" 0;
+```
+
+This is provided by MAPS, separately from Mother OS's `thruster/thrust`.
 
 ## Hinges
 [![Static Badge](https://img.shields.io/badge/Hinge_Module-Mother_OS-red?color=red)](IngameScript/Modules/Extension/HingeModule.md)
@@ -1601,6 +1664,7 @@ hinge/detach <Hinge|Group>
 
 ### hinge/speed
 Set the speed of a hinge or group of hinges in RPM.
+Use `--share` to divide the requested speed evenly across the matching hinges.
 ```
 hinge/speed <hinge|Group> <Speed> <Options>
 ```
@@ -1972,6 +2036,7 @@ Options
 | ------- | ---------- | ---- | ------------------------------------------------------------------- |
 | `add` | `true`, `false` | `bool`  | Indicates that the distance should be *added* to the current distance. Allows incremental changes to distance. |
 | `sub` | `true`, `false` | `bool`  | Indicates that the distance should be *subtracted* from the current distance. Allows decremental changes to distance. |
+| `speed` | number | m/s | Movement speed for the requested distance. |
 | `share` |  |   | Indicates that the distance should be shared across all pistons in the group. This means that if you have 4 pistons in a group and set a distance of 2 meters with sharing enabled, each piston will extend to 0.5 meters. If sharing is disabled, each piston will extend to the full 2 meters. |
 
 ### piston/ulimit
@@ -2012,6 +2077,7 @@ piston/reset <Piston>
 
 ### piston/speed
 Set the speed of a piston or group of pistons in m/s.
+Use `--share` to divide the requested speed evenly across the matching pistons.
 ```
 piston/speed <piston|Group> <Speed> <Options>
 ```
@@ -2152,7 +2218,7 @@ Options
 <!-- table of cli options -->
 | Option | Values |Unit| Description |
 | --- | --- | -- |-- |
-| `stop` | **false**, true | bool | Set the rotor's velocity to 0 when locking. |
+| `stop` | **true**, false | bool | Set the rotor's velocity to 0 when locking. Use `--stop=false` to retain the velocity setting. |
 
 ### rotor/unlock
 Unlock a rotor or group of rotors.
@@ -2180,6 +2246,7 @@ rotor/detach <Rotor|Group>
 
 ### rotor/speed
 Set the speed of a rotor or group of rotors in RPM.
+Use `--share` to divide the requested speed evenly across the matching rotors.
 ```
 rotor/speed <Rotor|Group> <Speed> <Options>
 ```
